@@ -1,6 +1,6 @@
 
 import { Redis } from '@upstash/redis';
-import { randomUUID, timingSafeEqual } from 'node:crypto';
+import { randomUUID } from 'node:crypto';
 
 const redis = Redis.fromEnv();
 
@@ -43,12 +43,6 @@ export default async function handler(req, res) {
         // =====================================
 
         if (req.method === 'GET' && !id) {
-
-            if (collection === 'rsvps' && !isAdmin(req)) {
-                return res.status(401).json({
-                    error: 'Không có quyền truy cập.'
-                });
-            }
 
             const records = await redis.hgetall(key);
 
@@ -151,12 +145,6 @@ export default async function handler(req, res) {
         // =====================================
 
         if (req.method === 'DELETE' && id) {
-
-            if (!isAdmin(req)) {
-                return res.status(401).json({
-                    error: 'Không có quyền xóa dữ liệu.'
-                });
-            }
 
             const removed = await redis.hdel(key, id);
 
