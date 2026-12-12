@@ -1,3 +1,4 @@
+
 {
   "rewrites": [
     {
@@ -15,6 +16,10 @@
     {
       "source": "/api/rsvps",
       "destination": "/api/wedding?collection=rsvps"
+    },
+    {
+      "source": "/quan-ly/:path*",
+      "destination": "/index.html"
     }
   ]
 }
